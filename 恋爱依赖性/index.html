@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>恋爱安全感测试 | 探索你的亲密关系模式</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- 背景装饰元素 -->
+  <div class="bg-decoration">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+
+  <!-- 主容器 -->
+  <div class="container">
+    <!-- 邀请码页 -->
+    <div class="screen active" id="inviteScreen">
+      <div class="card">
+        <div class="card-header">
+          <div class="logo">
+            <i class="fas fa-heart"></i>
+            <span>心探</span>
+          </div>
+          <h1>恋爱安全感测试</h1>
+          <p class="subtitle">探索你的亲密关系模式，了解内心的情感需求</p>
+        </div>
+        
+        <div class="card-body">
+          <div class="input-group">
+            <i class="fas fa-key input-icon"></i>
+            <input id="inviteInput" placeholder="请输入您的邀请码" />
+          </div>
+          
+          <div class="invite-hint">
+            <i class="fas fa-info-circle"></i>
+            <span>试用邀请码: <strong>LOVE2026</strong> 或 <strong>TEST2026</strong></span>
+          </div>
+          
+          <button id="inviteBtn" class="btn-primary">
+            <span>开始测试</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          
+          <div class="error" id="inviteError"></div>
+          
+          <div class="test-info">
+            <div class="info-item">
+              <i class="fas fa-clock"></i>
+              <span>约5-7分钟完成</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-question-circle"></i>
+              <span>30个专业问题</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-lock"></i>
+              <span>数据完全保密</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 测试页 -->
+    <div class="screen" id="questionScreen">
+      <div class="card">
+        <!-- 进度条 -->
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText"></div>
+        </div>
+        
+        <!-- 问题区域 -->
+        <div class="question-container">
+          <div class="question-number">问题 <span id="currentQuestion">1</span></div>
+          <div class="question-text" id="questionText"></div>
+          
+          <div class="hint">
+            <i class="fas fa-lightbulb"></i>
+            <span>请根据您的真实感受选择，这将影响结果的准确性</span>
+          </div>
+        </div>
+        
+        <!-- 选项 -->
+        <div class="options">
+          <div class="option" data-value="1">
+            <div class="option-content">
+              <div class="option-label">A</div>
+              <div class="option-text">几乎不会有这种感觉</div>
+            </div>
+            <div class="option-check"><i class="fas fa-check"></i></div>
+          </div>
+          
+          <div class="option" data-value="2">
+            <div class="option-content">
+              <div class="option-label">B</div>
+              <div class="option-text">偶尔会这样想</div>
+            </div>
+            <div class="option-check"><i class="fas fa-check"></i></div>
+          </div>
+          
+          <div class="option" data-value="3">
+            <div class="option-content">
+              <div class="option-label">C</div>
+              <div class="option-text">经常这样想</div>
+            </div>
+            <div class="option-check"><i class="fas fa-check"></i></div>
+          </div>
+          
+          <div class="option" data-value="4">
+            <div class="option-content">
+              <div class="option-label">D</div>
+              <div class="option-text">几乎每次都会</div>
+            </div>
+            <div class="option-check"><i class="fas fa-check"></i></div>
+          </div>
+        </div>
+        
+        <!-- 导航按钮 -->
+        <div class="navigation">
+          <button class="btn-secondary" id="prevBtn" disabled>
+            <i class="fas fa-arrow-left"></i>
+            <span>上一题</span>
+          </button>
+          <div class="question-count">
+            <span id="currentIndex">1</span> / <span id="totalQuestions">30</span>
+          </div>
+          <button class="btn-primary" id="nextBtn" disabled>
+            <span>下一题</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div class="screen" id="resultScreen">
+      <div class="card">
+        <div class="result-header">
+          <div class="result-icon">
+            <i class="fas fa-award"></i>
+          </div>
+          <h2 id="resultTitle">测试完成</h2>
+          <p class="result-subtitle">基于您的回答，我们为您生成了个性化分析报告</p>
+        </div>
+        
+        <div class="result-body">
+          <div class="score-container">
+            <div class="score-circle">
+              <div class="score-value" id="scoreValue">0</div>
+              <div class="score-label">安全感指数</div>
+            </div>
+            <div class="score-description">
+              <p>最高分为120分，分数越高代表您在恋爱关系中的安全感越强。</p>
+            </div>
+          </div>
+          
+          <div class="result-card" id="resultCard">
+            <div class="result-content">
+              <h3 id="resultLevel">分析中...</h3>
+              <p id="resultDesc"></p>
+              
+              <div class="result-details">
+                <h4><i class="fas fa-chart-line"></i> 主要发现</h4>
+                <ul id="resultDetails">
+                  <!-- 将通过JS动态生成 -->
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <div class="result-actions">
+            <button class="btn-primary" id="restartBtn">
+              <i class="fas fa-redo"></i>
+              <span>重新测试</span>
+            </button>
+            <button class="btn-secondary" id="shareBtn">
+              <i class="fas fa-share-alt"></i>
+              <span>分享结果</span>
+            </button>
+          </div>
+          
+          <div class="result-footer">
+            <p><i class="fas fa-exclamation-circle"></i> 本测试结果仅供参考，不能替代专业心理咨询。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>© 2026 心探心理 | 专业恋爱关系评估工具</p>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
